@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@core/*": ["packages/core/*"],
+      "@data/*": ["packages/data-access/*"],
+      "@scheduler/*": ["packages/scheduler/*"],
+      "@iot/*": ["packages/iot/*"],
+      "@events/*": ["packages/events/*"]
+    }
+  },
+  "include": ["infra/**/*.ts", "services/**/*.ts", "packages/**/*.ts", "tests/**/*.ts"]
+}

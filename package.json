@@ -1,0 +1,38 @@
+{
+  "name": "robofleetops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloud-native robotics fleet control plane for warehouse robot operations.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "jest --runInBand",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "cdk:synth": "cdk synth",
+    "benchmark": "python3 benchmarks/run_benchmark.py",
+    "simulator": "python3 simulator/robot-simulator.py --scenario simulator/scenarios/normal-load.json",
+    "reconcile": "tsx services/reconciliation/handler.ts"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.10.1",
+    "aws-cdk": "^2.170.0",
+    "esbuild": "^0.24.0",
+    "jest": "^29.7.0",
+    "tsx": "^4.19.2",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch": "^3.699.0",
+    "@aws-sdk/client-dynamodb": "^3.699.0",
+    "@aws-sdk/client-eventbridge": "^3.699.0",
+    "@aws-sdk/client-iot-data-plane": "^3.699.0",
+    "@aws-sdk/client-sqs": "^3.699.0",
+    "@aws-sdk/lib-dynamodb": "^3.699.0",
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.4.2",
+    "zod": "^3.23.8"
+  }
+}

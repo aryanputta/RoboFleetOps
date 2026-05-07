@@ -1,0 +1,8 @@
+{
+  "messagesPerRobot": 10,
+  "robots": [
+    { "robotId": "robot-001", "zone": "A" },
+    { "robotId": "robot-002", "zone": "A" },
+    { "robotId": "robot-003", "zone": "B" }
+  ]
+}
