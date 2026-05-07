@@ -8,6 +8,7 @@
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "skipLibCheck": true,
+    "outDir": "dist",
     "baseUrl": ".",
     "paths": {
       "@core/*": ["packages/core/*"],
@@ -17,5 +18,6 @@
       "@events/*": ["packages/events/*"]
     }
   },
-  "include": ["infra/**/*.ts", "services/**/*.ts", "packages/**/*.ts", "tests/**/*.ts"]
+  "include": ["infra/**/*.ts", "services/**/*.ts", "packages/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["dist", "node_modules"]
 }

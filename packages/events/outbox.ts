@@ -10,7 +10,7 @@ export class FleetOutbox {
     aggregateId: string,
     aggregateType: AuditEvent["aggregateType"],
     eventType: string,
-    payload: Record<string, unknown>,
+    payload: object,
   ): Promise<void> {
     const eventId = randomUUID();
     const record: AuditEvent = {

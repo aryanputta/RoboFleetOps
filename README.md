@@ -24,6 +24,8 @@ Robot fleets fail when desired task state diverges from reported robot state und
 - reconciliation service for drift, stale leases, and task mismatch
 - timeout sweeper for stuck tasks
 - DLQ replay with audit trail
+- cell-level engineering model for local zone failure handling
+- agentic ops recommendation service for queue, robot, and cell actions
 
 ## Repo Layout
 - `infra/`: CDK stacks
@@ -32,7 +34,7 @@ Robot fleets fail when desired task state diverges from reported robot state und
 - `simulator/`: telemetry generator
 - `tests/`: unit and future integration coverage
 - `benchmarks/`: local benchmark harness and CSV outputs
-- `docs/`: PRFAQ, architecture, data model, runbook, benchmark report
+- `docs/`: PRFAQ, architecture, data model, runbook, benchmark report, cell-engineering notes
 
 ## Local Setup
 ```bash

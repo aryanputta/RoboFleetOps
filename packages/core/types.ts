@@ -103,7 +103,7 @@ export interface SchedulerDecision {
 export interface OpsRecommendation {
   recommendationId: string;
   severity: "LOW" | "MEDIUM" | "HIGH";
-  category: "QUEUE" | "ROBOT" | "FAILURE" | "COST" | "LATENCY";
+  category: "QUEUE" | "ROBOT" | "FAILURE" | "COST" | "LATENCY" | "CELL";
   summary: string;
   action: string;
   createdAt: string;
@@ -147,7 +147,7 @@ export interface AuditEvent {
   aggregateId: string;
   aggregateType: "ROBOT" | "TASK" | "SYSTEM";
   eventType: string;
-  payload: Record<string, unknown>;
+  payload: object;
   createdAt: string;
 }
 
