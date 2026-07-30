@@ -16,6 +16,55 @@ Robot fleets fail when desired task state diverges from reported robot state und
 - Amazon CloudWatch
 - AWS CDK
 
+## Architecture
+
+```mermaid
+flowchart LR
+  sim[Robot simulator] --> iot[AWS IoT Core]
+  iot --> telemetry[telemetry-ingestion Lambda]
+  telemetry --> robots[(RobotStateTable)]
+  telemetry --> dedupe[(ProcessedEventTable)]
+  telemetry --> audit[(AuditEventTable)]
+
+  operator[Operator API] --> api[API Gateway]
+  api --> taskapi[task-api Lambda]
+  taskapi --> tasks[(TaskTable)]
+  taskapi --> queue[SQS task queue]
+
+  queue --> scheduler[scheduler Lambda]
+  scheduler --> tasks
+  scheduler --> decisions[(SchedulerDecisionTable)]
+  scheduler --> shadows[IoT Device Shadows]
+
+  dlq[DLQ] --> replay[dlq-replay Lambda]
+  replay --> events[EventBridge]
+  events --> failure[failure-handler Lambda]
+  failure --> tasks
+
+  timer[EventBridge schedules] --> reconcile[reconciliation Lambda]
+  timer --> sweeper[timeout-sweeper Lambda]
+  timer --> ops[ops-agent Lambda]
+  reconcile --> audit
+  sweeper --> tasks
+  ops --> recs[(OpsRecommendationTable)]
+
+  cloudwatch[CloudWatch metrics and alarms] -.-> telemetry
+  cloudwatch -.-> scheduler
+  cloudwatch -.-> failure
+```
+
+## CI/CD
+
+GitHub Actions verifies the deployment surface before any AWS deploy:
+
+- install dependencies with `npm ci`
+- compile TypeScript with `npm run build`
+- run Jest unit tests with `npm test`
+- synthesize CDK with `npm run cdk:synth`
+
+This intentionally stops at synthesis. Deployment should be added only after
+account, IAM role, environment naming, and rollback rules are documented.
+
 ## Amazon-Style Hardening
 - processed-event dedupe table for telemetry and replay safety
 - explicit robot and task transition guards
